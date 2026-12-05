@@ -32,7 +32,6 @@ Elle n’importe ni les identifiants ni l’ancien historique d’apprentissage,
 Avant d’armer le nouveau pilotage, désactiver les anciens automatismes pouvant commander la V2C.
 Les intégrations BMW CarData et V2C d’origine restent les sources de données et de commande.
 
-## Présentation souhaitée
+## Présentation livrée en v0.2.0
 
-La carte à développer doit garder une barre de batterie de 0 à 100 %, avec les pourcentages au-dessus des repères 80/90/100 et les heures correspondantes décalées en escalier sous ces repères.
-Cette présentation est à ce stade une maquette validée dans la conversation, pas encore une carte Lovelace livrée par le plugin. Le tableau de bord natif fourni reste disponible.
+La page latérale et la carte de tableau de bord gardent une barre de batterie de 0 à 100 %, avec les pourcentages au-dessus des repères 80/90/100 et les heures correspondantes décalées en escalier sous ces repères. L’illustration de l’iX3 et de la V2C est incluse ; elle est colorée uniquement pendant une charge détectée. Le tableau de bord natif d’exemple reste disponible.

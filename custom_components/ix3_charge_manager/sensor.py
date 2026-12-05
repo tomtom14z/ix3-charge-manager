@@ -5,6 +5,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.util import dt as dt_util
 from .const import DOMAIN
 from .entity import ChargeEntity
+from .frontend import entity_map
 
 STATUS = [
     "observation",
@@ -103,6 +104,22 @@ class ChargeSensor(ChargeEntity, SensorEntity):
         c = self.coordinator
         if self.key == "status":
             return {
+                "charge_manager_entry_id": c.entry.entry_id,
+                "ui_entities": entity_map(self.hass, c.entry.entry_id) if self.hass else {},
+                "actual_charging": bool(
+                    c.telemetry_ok
+                    and c.power_kw
+                    and c.power_kw > 0.2
+                    and c._state("connected_entity").state == "on"
+                ),
+                "connected": c._state("connected_entity").state
+                if c._state("connected_entity")
+                else "unknown",
+                "estimate_valid": bool(
+                    not c.fault
+                    and not c.session.fault
+                    and c.session.extrapolation_valid(dt_util.utcnow(), c.config["max_estimation_minutes"])
+                ),
                 "control_enabled": c.enabled,
                 "recommended_action": c.plan.action,
                 "fault": c.fault or c.session.fault,

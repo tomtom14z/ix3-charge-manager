@@ -2,8 +2,11 @@
 
 from pathlib import Path
 import shutil
+from unittest.mock import AsyncMock
 
 from homeassistant import loader
+from homeassistant.auth import auth_manager_from_config
+from homeassistant.components.frontend import DATA_PANELS, DATA_EXTRA_MODULE_URL
 from homeassistant.config_entries import ConfigEntries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import frame
@@ -16,9 +19,11 @@ from homeassistant.helpers import (
 )
 
 from custom_components.ix3_charge_manager.const import DEFAULTS, DOMAIN
+from custom_components.ix3_charge_manager.frontend import MODULE_URL, panel_path
 
 
-async def test_ui_install_entities_reload_and_unload(tmp_path):
+async def test_ui_install_entities_reload_and_unload(tmp_path, monkeypatch):
+    monkeypatch.setattr("homeassistant.components.http.async_get_source_ip", AsyncMock(return_value="127.0.0.1"))
     root = Path(__file__).parents[1]
     shutil.copytree(
         root / "custom_components",
@@ -32,6 +37,7 @@ async def test_ui_install_entities_reload_and_unload(tmp_path):
     await hass.config_entries.async_initialize()
     for registry in (floor_registry, label_registry, area_registry, device_registry, entity_registry):
         await registry.async_load(hass)
+    hass.auth = await auth_manager_from_config(hass, [{"type": "homeassistant"}], [])
     states = {
         "sensor.bmw_soc": ("50", {"unit_of_measurement": "%"}),
         "sensor.v2c_power": ("0", {"unit_of_measurement": "W"}),
@@ -73,9 +79,24 @@ async def test_ui_install_entities_reload_and_unload(tmp_path):
         assert len(own) == 17, [s.entity_id for s in own]
         assert hass.states.get("switch.ix3_charge_control").state == "off"
         assert hass.states.get("number.ix3_charge_target").state == "80.0"
+        sidebar_path = panel_path(entry.entry_id)
+        panel = hass.data[DATA_PANELS][sidebar_path]
+        assert panel.sidebar_title == "iX3 Recharge"
+        assert panel.config["entry_id"] == entry.entry_id
+        assert MODULE_URL in hass.data[DATA_EXTRA_MODULE_URL].urls
+        status = hass.states.get("sensor.ix3_charge_status")
+        assert len(status.attributes["ui_entities"]) == 17
+        assert status.attributes["actual_charging"] is False
+        assert status.attributes["estimate_valid"] is False
+        registry = entity_registry.async_get(hass)
+        registry.async_update_entity("number.ix3_charge_target", new_entity_id="number.renamed_target")
+        await hass.async_block_till_done()
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
         assert hass.states.get("switch.ix3_charge_control").state == "off"
+        assert hass.states.get("sensor.ix3_charge_status").attributes["ui_entities"]["target"] == "number.renamed_target"
+        assert sidebar_path in hass.data[DATA_PANELS]
         assert await hass.config_entries.async_unload(entry.entry_id)
+        assert sidebar_path not in hass.data[DATA_PANELS]
     finally:
         await hass.async_stop(force=True)

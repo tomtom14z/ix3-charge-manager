@@ -3,6 +3,7 @@
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN, VERSION
+from .frontend import panel_path
 
 
 class ChargeEntity(CoordinatorEntity):
@@ -22,4 +23,5 @@ class ChargeEntity(CoordinatorEntity):
             manufacturer="Community",
             model="Superviseur BMW / V2C",
             sw_version=VERSION,
+            configuration_url=f"homeassistant://{panel_path(coordinator.entry.entry_id)}",
         )

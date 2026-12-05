@@ -26,10 +26,12 @@ def test_release_archive_and_checksum(tmp_path):
             "manifest.json",
             "translations/fr.json",
             "brand/icon.png",
+            "frontend/ix3-charge-card.js",
+            "frontend/ix3-charging.webp",
         } <= names
         assert not any(n.startswith(("custom_components/", "tests/")) or "__pycache__" in n for n in names)
         manifest = json.loads(z.read("manifest.json"))
-        assert manifest["version"] == "0.1.1"
+        assert manifest["version"] == "0.2.0"
         assert manifest["documentation"].endswith("/ix3-charge-manager#readme")
         assert manifest["codeowners"] == ["@tomtom14z"]
         assert z.testzip() is None

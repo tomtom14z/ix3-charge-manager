@@ -1,16 +1,14 @@
-# iX3 Charge Manager v0.1.1 — expérimentale
+# iX3 Charge Manager v0.2.0 — expérimentale
 
-Première version du superviseur utilisant les entités BMW CarData et V2C déjà installées dans Home Assistant.
+Interface intégrée au superviseur BMW CarData + V2C : installation et mises à jour via HACS / Marketplace, sans fichiers de carte à copier.
 
-- Objectif de pourcentage et réserve immédiate.
-- Départ ponctuel planifié avec marge.
-- Estimation à partir du compteur V2C, recalée sur les mesures BMW horodatées.
-- Apprentissage local par tranches et projections 70/80/90/100 %.
-- 17 entités HA, formulaire de configuration et exemples de tableau de bord / Live Activity.
-- Pilotage désactivé au démarrage et après rechargement.
+- Page **iX3 Recharge** ajoutée automatiquement au menu latéral.
+- Illustration de l’iX3 bleu nuit et de la V2C, câble vert pendant la charge réellement détectée.
+- Barre 0–100 %, pourcentages 80/90/100 au-dessus des repères et heures en escalier en dessous.
+- Cible, mode, départ, réserve et pilotage réglables dans la page ; carte également disponible dans l’éditeur visuel des tableaux de bord.
+- Affichage des jours suivants et des données indisponibles, prise en charge des entités renommées et des instances distinctes.
+- Objectif de pourcentage, planification ponctuelle du départ et apprentissage local du moteur v0.1 conservés.
 
-61 tests passent sur Python 3.13 et HA Core 2025.12.0. Aucun essai sur la voiture ou la borne de l’utilisateur : vérifier les entités, l’horodatage BMW et la polarité du switch en observation avant d’armer le pilotage.
+Validation : 61 tests Python sur HA Core 2025.12.0 et 15 tests JavaScript. Le pilotage reste OFF après installation ou rechargement. Aucun essai sur la voiture ou la borne de l’utilisateur : vérifier les entités, l’horodatage BMW et le sens du switch en observation avant d’armer.
 
-La carte avec horaires en escalier est encore une maquette et n’est pas incluse comme carte Lovelace dans cette version.
-
-Le dépôt et cette release sont privés. HACS standard ne peut pas installer un dépôt privé ; la publication de cette archive ne modifie pas la visibilité du dépôt.
+L’affichage dans l’application Companion est inclus. L’activité iOS sur écran verrouillé reste un blueprint facultatif distinct, à configurer et à vérifier sur l’iPhone.

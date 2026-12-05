@@ -66,6 +66,7 @@ class ChargeCoordinator(DataUpdateCoordinator):
         self.power_kw = None
         self.measured_soc = None
         self.measured_at = None
+        self.telemetry_ok = False
         self.last_command = None
         self.last_command_at = None
         self.command_failed = False
@@ -170,6 +171,7 @@ class ChargeCoordinator(DataUpdateCoordinator):
                 if pause is None or pause.state not in ("on", "off"):
                     self.fault = "pause_unavailable"
 
+            self.telemetry_ok = self.fault is None and is_connected
             if self.fault:
                 # Retain physical connection knowledge when only meter data failed,
                 # so the planner can request a pause rather than do nothing.

@@ -1,4 +1,4 @@
-# iX3 Charge Manager — 0.1.1 expérimentale
+# iX3 Charge Manager — 0.2.0 expérimentale
 
 Superviseur Home Assistant pour une BMW iX3 G08 et une V2C Trydan / Trydan Pro,
 utilisant **les intégrations BMW CarData et V2C déjà installées**. Aucun compte,
@@ -12,33 +12,24 @@ charger. Les protections électriques et le délestage restent gérés par la V2
 
 ## État et installation
 
-Dépôt de développement : **privé**, `tomtom14z/ix3-charge-manager`.
-Le workflow GitHub vérifie le code et prépare l’archive de la release `v0.1.1`.
-La présence effective de la release est visible dans l’onglet **Releases** du dépôt.
+Dépôt public : [tomtom14z/ix3-charge-manager](https://github.com/tomtom14z/ix3-charge-manager).
 
-**HACS / Marketplace ne peut pas installer directement un dépôt privé.** Le format
-est prêt pour HACS, mais l’installation HACS ne deviendra possible qu’avec un dépôt
-public. La visibilité du dépôt reste inchangée.
+[Ouvrir dans HACS / Marketplace](https://my.home-assistant.io/redirect/hacs_repository/?owner=tomtom14z&repository=ix3-charge-manager&category=integration)
 
-Pour un essai à partir de l’archive privée : télécharger `ix3_charge_manager.zip`
-depuis la release, puis en extraire le contenu dans
-`/config/custom_components/ix3_charge_manager/`. Vérifier que `manifest.json` se
-trouve directement dans ce dossier. Redémarrer HA puis ajouter l’intégration
-**iX3 Charge Manager** dans Paramètres → Appareils et services. Choisir les sources
-dans le formulaire et laisser le pilotage OFF pour la première charge observée.
-Cette méthode d’essai n’apporte pas encore l’installation sans gestion de fichiers
-souhaitée ; celle-ci est liée au choix de distribution HACS.
+1. Ouvrir le lien ci-dessus et accepter l’ajout du dépôt personnalisé, de type **Intégration**.
+2. Télécharger **iX3 Charge Manager** depuis HACS / Marketplace, puis redémarrer HA.
+3. Dans **Paramètres → Appareils et services → Ajouter une intégration**, choisir
+   **iX3 Charge Manager**, puis sélectionner les entités BMW et V2C existantes.
+4. Ouvrir **iX3 Recharge** dans le menu latéral. Laisser le pilotage OFF pour la première charge observée.
 
-Après mise à disposition dans un dépôt public, la procédure HACS sera :
+Si le lien ne fonctionne pas, ajouter manuellement le dépôt
+`https://github.com/tomtom14z/ix3-charge-manager` dans les dépôts personnalisés de
+HACS / Marketplace, catégorie **Intégration**. Aucune copie de fichiers ni création
+de carte YAML n’est nécessaire pour la page latérale.
 
-1. Ajouter le dépôt comme dépôt personnalisé de type **Intégration**.
-2. Installer **iX3 Charge Manager** depuis HACS / Marketplace.
-3. Redémarrer si demandé, puis ajouter l’intégration et sélectionner les entités.
-
-Les commandes et capteurs sont utilisables directement depuis la fiche
-**Appareil → iX3 Charge Manager**. Le tableau de bord natif fourni est facultatif.
-La carte d’horaires en escalier est encore une maquette, pas encore un composant
-Lovelace installé par cette version.
+Le paquet contient le superviseur, sa page latérale, la carte de tableau de bord et
+l’illustration. Les mises à jour passent par le même dépôt. Les commandes et capteurs
+restent également accessibles depuis la fiche **Appareil → iX3 Charge Manager**.
 
 Base de compatibilité : HA Core **2025.12.0 ou ultérieur**, Python géré par HA.
 La base 2025.12.0 est testée ; les versions ultérieures ne sont pas toutes certifiées.
@@ -70,7 +61,7 @@ Si ON signifie « recharge autorisée », décocher ce réglage. Ne pas choisir 
 verrouillage d’accès de la borne ni la coupure de son alimentation électrique.
 
 La case « borne dédiée » doit être confirmée pour activer le pilotage.
-Cette V0.1 ne sait pas identifier une voiture invitée : utiliser la même borne pour
+Cette version ne sait pas identifier une voiture invitée : utiliser la même borne pour
 une autre voiture avec le superviseur armé risquerait de lui appliquer le SoC BMW.
 L’e-Key / SmartLock reste un mécanisme d’accès distinct, à vérifier sur place.
 
@@ -91,7 +82,7 @@ L’e-Key / SmartLock reste un mécanisme d’accès distinct, à vérifier sur 
 
 La puissance prévue (7,4 kW par défaut) doit être adaptée à l’installation : par
 exemple 3,7, 7,4 ou 11 kW. Pendant une charge, la prévision utilise une puissance
-lissée. La V0.1 ne modifie ni l’intensité, ni les phases, ni le délestage.
+lissée. Le superviseur ne modifie ni l’intensité, ni les phases, ni le délestage.
 Les programmations concurrentes BMW/V2C/evcc et les automatisations existantes
 peuvent empêcher le démarrage ou relancer une charge : choisir un seul décideur.
 
@@ -152,14 +143,32 @@ SmartLock, une programmation interne ou une panne peuvent encore empêcher la ch
 
 ## Interface et iPhone
 
-Le tableau de bord utilise les cartes natives HA, sans dépendance de carte externe.
-Les identifiants initiaux sont fixes (`sensor.ix3_charge_estimated_soc`, etc.) ; adapter
-le YAML si tu renommes les entités ou installes plusieurs instances.
+La page **iX3 Recharge** est ajoutée automatiquement au menu latéral. Elle comprend :
+
+- Une illustration de l’iX3 bleu nuit branchée à la V2C, câble vert. Sa couleur est
+  activée uniquement lorsque les données V2C valides indiquent une puissance supérieure à 200 W.
+- Une barre de 0 à 100 %, les repères **80 / 90 / 100 %** au-dessus, puis leurs
+  heures sous les repères, décalées en escalier pour rester lisibles sur téléphone.
+- La cible, le mode de recharge, la date et l’heure de départ et la réserve immédiate.
+- Un interrupteur explicite pour armer le pilotage et des boutons de pause/reprise.
+
+La carte **iX3 Recharge** est aussi proposée dans l’éditeur visuel des tableaux de
+bord : sélectionner son capteur État. Le module et l’image sont servis par HA,
+sans CDN ni ressource Lovelace à enregistrer. Les entités renommées sont retrouvées
+par le registre HA. Chaque page reste liée à son instance d’intégration.
+
+Un pourcentage inconnu reste inconnu ; une estimation invalide masque le pourcentage
+et les heures. Un palier déjà atteint indique « Atteint ». Le pourcentage estimé
+99,5 % n’est pas arrondi à 100 %. Les heures utilisent le fuseau de Home Assistant
+et précisent « demain » ou la date lorsqu’elles passent au jour suivant.
+
+Le fichier `examples/dashboard.yaml` reste une alternative avec des cartes natives ;
+ses identifiants doivent être adaptés en cas de renommage ou de plusieurs instances.
 
 Les heures des paliers 70/80/90/100 % sont des projections de charge continue à la
 puissance estimée, à partir du démarrage planifié lorsqu’il existe. Les paliers
 au-dessus de la cible sont conditionnels : le superviseur ne poursuit pas jusqu’à eux.
-La V0.1 n’affiche pas encore d’intervalle de confiance calibré. Une estimation seule
+Cette version n’affiche pas encore d’intervalle de confiance calibré. Une estimation seule
 ne certifie jamais 100 % : la fin complète attend une vraie mesure BMW à 100 %. Les fins à 100 % non
 apprises sont provisoires. Une pause manuelle invalide le calendrier affiché en tant
 que promesse : ce sont des scénarios de reprise.
@@ -188,22 +197,26 @@ mais n’a pas été vérifié sur l’iPhone de l’utilisateur.
 
 ## Développement et tests
 
-Python 3.13, Home Assistant 2025.12.0, pytest, pytest-asyncio et ruff :
+Python 3.13, Home Assistant 2025.12.0 et Node.js 22 pour les tests de l’interface :
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ruff check .
+npm ci --ignore-scripts
+npm test
 ```
 
 Les tests couvrent le modèle déterministe, les commandes via le vrai runtime HA,
 ainsi que l’installation par formulaire, la création des 17 entités, le rechargement
-et le déchargement dans une configuration HA temporaire. Ils ne valident pas le
+et le déchargement dans une configuration HA temporaire, la page latérale et les
+entités renommées. Les tests JavaScript vérifient l’affichage et les commandes de
+la carte dans un DOM isolé. Ils ne valident pas le
 matériel, le firmware Trydan Pro ou les mises à jour BMW de cette voiture.
 
 Évolutions prévues : association exacte à tes entités, historique de sessions et
 validation des erreurs d’heure, intervalles de confiance, départs récurrents,
-paramètres de température/chauffage, puis publication GitHub/HACS après essais.
+paramètres de température/chauffage et essais sur le matériel réel.
 
 ## Références techniques
 
