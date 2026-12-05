@@ -1,0 +1,89 @@
+blueprint:
+  name: iX3 — Progression sur iPhone
+  description: >-
+    Live Activity facultative. Nécessite HA Core 2026.7+, une app Companion
+    compatible, les activités en direct autorisées et une connexion distante fonctionnelle.
+    À adapter si les entités ont été renommées. N’effectue aucune commande de recharge.
+  domain: automation
+  input:
+    notify_service:
+      name: Action de notification de ton iPhone
+      description: Par exemple notify.mobile_app_iphone_de_thomas
+      selector:
+        text:
+    soc_entity:
+      name: Batterie estimée du superviseur
+      default: sensor.ix3_charge_estimated_soc
+      selector:
+        entity:
+          domain: sensor
+    status_entity:
+      name: État du superviseur
+      default: sensor.ix3_charge_status
+      selector:
+        entity:
+          domain: sensor
+    target_entity:
+      name: Cible du superviseur
+      default: number.ix3_charge_target
+      selector:
+        entity:
+          domain: number
+    eta_entity:
+      name: Fin de charge prévue
+      default: sensor.ix3_charge_planned_end
+      selector:
+        entity:
+          domain: sensor
+    connected_entity:
+      name: Véhicule branché sur la V2C
+      selector:
+        entity:
+          domain: binary_sensor
+variables:
+  notify_service: !input notify_service
+  soc_entity: !input soc_entity
+  status_entity: !input status_entity
+  target_entity: !input target_entity
+  eta_entity: !input eta_entity
+  connected_entity: !input connected_entity
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+  - trigger: state
+    entity_id: !input status_entity
+  - trigger: state
+    entity_id: !input connected_entity
+  - trigger: state
+    entity_id: !input target_entity
+conditions: []
+actions:
+  - choose:
+      - conditions: >-
+          {{ is_state(connected_entity, 'on') and is_number(states(soc_entity)) }}
+        sequence:
+          - action: "{{ notify_service }}"
+            data:
+              title: BMW iX3
+              message: >-
+                {{ states(status_entity) }} · Cible {{ states(target_entity) | int }} %
+                {% set end = as_datetime(states(eta_entity), none) %}
+                {% if end %} · Fin estimée {{ as_local(end).strftime('%H:%M') }}{% endif %}
+              data:
+                tag: ix3-charge
+                live_update: true
+                progress: "{{ states(soc_entity) | float | round(0) | int }}"
+                progress_max: 100
+                critical_text: "{{ states(soc_entity) | float | round(0) | int }} % estimés"
+                notification_icon: mdi:ev-station
+                notification_icon_color: "#2388FF"
+                alert_once: true
+                silent: true
+                url: /lovelace/0
+    default:
+      - action: "{{ notify_service }}"
+        data:
+          message: clear_notification
+          data:
+            tag: ix3-charge
+mode: single

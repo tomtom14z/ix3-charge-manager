@@ -1,0 +1,15 @@
+{
+  "domain": "ix3_charge_manager",
+  "name": "iX3 Charge Manager",
+  "version": "0.1.1",
+  "config_flow": true,
+  "integration_type": "helper",
+  "iot_class": "local_push",
+  "codeowners": [
+    "@tomtom14z"
+  ],
+  "requirements": [],
+  "dependencies": [],
+  "documentation": "https://github.com/tomtom14z/ix3-charge-manager#readme",
+  "issue_tracker": "https://github.com/tomtom14z/ix3-charge-manager/issues"
+}

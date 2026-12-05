@@ -1,0 +1,6 @@
+{
+  "name": "iX3 Charge Manager",
+  "homeassistant": "2025.12.0",
+  "zip_release": true,
+  "filename": "ix3_charge_manager.zip"
+}

@@ -1,0 +1,157 @@
+{
+  "title": "iX3 Charge Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "iX3 Charge Manager",
+        "description": "Choisir les entités BMW et V2C existantes. Aucun identifiant. Le pilotage démarre désactivé. Utiliser l’heure de MESURE BMW, jamais last_updated de Home Assistant. Vérifier le sens de l’interrupteur ; conserver les protections et le délestage V2C.",
+        "data": {
+          "soc_entity": "BMW : pourcentage mesuré",
+          "soc_timestamp_entity": "BMW : capteur horodatage de mesure (facultatif)",
+          "soc_timestamp_attribute": "BMW : attribut horodatage de mesure",
+          "power_entity": "V2C : puissance délivrée (W ou kW)",
+          "energy_entity": "V2C : compteur énergie (Wh ou kWh)",
+          "connected_entity": "V2C : capteur binaire véhicule branché",
+          "pause_entity": "V2C : interrupteur de pause",
+          "pause_when_on": "Interrupteur ON = recharge EN PAUSE",
+          "dedicated_charger": "Je confirme que cette borne est dédiée à cette BMW",
+          "capacity_kwh": "Capacité utile de la batterie (kWh)",
+          "efficiency": "Rendement initial borne vers batterie",
+          "planning_power_kw": "Puissance de charge prévue (kW)",
+          "margin_minutes": "Marge avant départ (minutes)",
+          "max_estimation_minutes": "Durée maximale d’extrapolation en charge active (minutes)",
+          "telemetry_timeout_seconds": "Âge maximal télémétrie V2C (secondes)"
+        }
+      }
+    },
+    "error": {
+      "entity_missing": "Une entité sélectionnée est introuvable.",
+      "duplicate_entity": "Choisir une entité distincte pour chaque entrée.",
+      "charger_in_use": "Cette borne est déjà associée à un superviseur."
+    },
+    "abort": {
+      "already_configured": "Cette borne est déjà associée à un superviseur."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iX3 Charge Manager",
+        "description": "Choisir les entités BMW et V2C existantes. Aucun identifiant. Le pilotage démarre désactivé. Utiliser l’heure de MESURE BMW, jamais last_updated de Home Assistant. Vérifier le sens de l’interrupteur ; conserver les protections et le délestage V2C.",
+        "data": {
+          "soc_entity": "BMW : pourcentage mesuré",
+          "soc_timestamp_entity": "BMW : capteur horodatage de mesure (facultatif)",
+          "soc_timestamp_attribute": "BMW : attribut horodatage de mesure",
+          "power_entity": "V2C : puissance délivrée (W ou kW)",
+          "energy_entity": "V2C : compteur énergie (Wh ou kWh)",
+          "connected_entity": "V2C : capteur binaire véhicule branché",
+          "pause_entity": "V2C : interrupteur de pause",
+          "pause_when_on": "Interrupteur ON = recharge EN PAUSE",
+          "dedicated_charger": "Je confirme que cette borne est dédiée à cette BMW",
+          "capacity_kwh": "Capacité utile de la batterie (kWh)",
+          "efficiency": "Rendement initial borne vers batterie",
+          "planning_power_kw": "Puissance de charge prévue (kW)",
+          "margin_minutes": "Marge avant départ (minutes)",
+          "max_estimation_minutes": "Durée maximale d’extrapolation en charge active (minutes)",
+          "telemetry_timeout_seconds": "Âge maximal télémétrie V2C (secondes)"
+        }
+      }
+    },
+    "error": {
+      "entity_missing": "Une entité sélectionnée est introuvable.",
+      "duplicate_entity": "Choisir une entité distincte pour chaque entrée.",
+      "charger_in_use": "Cette borne est déjà associée à un superviseur."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "État",
+        "state": {
+          "observation": "Observation (aucune commande)",
+          "disconnected": "Véhicule débranché",
+          "charging": "Charge autorisée",
+          "charging_reserve": "Charge de réserve autorisée",
+          "scheduled": "En attente du départ planifié",
+          "target_reached": "Cible atteinte",
+          "manual_pause": "Pause demandée",
+          "departure_missing": "Départ à renseigner",
+          "departure_expired": "Départ dépassé",
+          "target_unreachable": "Objectif impossible à atteindre à temps",
+          "waiting_measurement": "En attente d’une mesure BMW horodatée pendant cette session",
+          "measurement_too_old": "Mesure BMW trop ancienne",
+          "measurement_timestamp_missing": "Horodatage BMW absent ou illisible",
+          "connection_unknown": "Branchement inconnu",
+          "telemetry_stale": "Données V2C périmées",
+          "pause_unavailable": "Interrupteur V2C indisponible",
+          "invalid_meter": "Mesure V2C invalide",
+          "meter_reset": "Compteur remis à zéro ; nouvelle mesure BMW nécessaire",
+          "meter_jump": "Saut de compteur incohérent",
+          "telemetry_gap": "Interruption de télémétrie ; nouvelle mesure BMW nécessaire",
+          "command_failed": "Commande de borne non confirmée"
+        }
+      },
+      "estimated_soc": {
+        "name": "Batterie estimée"
+      },
+      "remaining_minutes": {
+        "name": "Durée de charge restante"
+      },
+      "planned_start": {
+        "name": "Début prévu"
+      },
+      "planned_end": {
+        "name": "Fin prévue"
+      },
+      "learning_coverage": {
+        "name": "Couverture apprentissage"
+      },
+      "measurement_age": {
+        "name": "Âge mesure BMW"
+      },
+      "prediction_error": {
+        "name": "Dernière erreur de prédiction"
+      },
+      "eta_70": {
+        "name": "Heure estimée 70 %"
+      },
+      "eta_80": {
+        "name": "Heure estimée 80 %"
+      },
+      "eta_90": {
+        "name": "Heure estimée 90 %"
+      },
+      "eta_100": {
+        "name": "Heure estimée 100 %"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Cible de charge"
+      },
+      "reserve": {
+        "name": "Réserve immédiate"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode de charge",
+        "state": {
+          "immediate": "Immédiate",
+          "departure": "Prête au départ",
+          "paused": "En pause"
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "name": "Pilotage automatique"
+      }
+    },
+    "datetime": {
+      "departure": {
+        "name": "Départ"
+      }
+    }
+  }
+}

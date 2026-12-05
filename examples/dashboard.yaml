@@ -1,0 +1,50 @@
+# Ajouter une carte manuelle et coller ce bloc. Entités par défaut de la première instance.
+type: vertical-stack
+cards:
+  - type: markdown
+    content: >-
+      ## BMW iX3 — Recharge
+      {{ states('sensor.ix3_charge_status') }}
+
+      {% if is_state('switch.ix3_charge_control', 'off') %}
+      **Observation : aucune commande envoyée à la borne.**
+      {% endif %}
+  - type: gauge
+    entity: sensor.ix3_charge_estimated_soc
+    name: Batterie estimée
+    min: 0
+    max: 100
+    needle: true
+    severity:
+      red: 0
+      yellow: 20
+      green: 40
+  - type: entities
+    title: Objectif et départ
+    entities:
+      - number.ix3_charge_target
+      - number.ix3_charge_reserve
+      - select.ix3_charge_mode
+      - datetime.ix3_charge_departure
+      - switch.ix3_charge_control
+  - type: entities
+    title: Prévisions
+    entities:
+      - sensor.ix3_charge_remaining_minutes
+      - sensor.ix3_charge_planned_start
+      - sensor.ix3_charge_planned_end
+      - sensor.ix3_charge_eta_70
+      - sensor.ix3_charge_eta_80
+      - sensor.ix3_charge_eta_90
+      - sensor.ix3_charge_eta_100
+  - type: markdown
+    content: >-
+      Les heures des paliers supposent une charge continue à la puissance prévue.
+      Un palier supérieur à la cible ne sera pas chargé automatiquement.
+      Les prévisions à 100 % restent provisoires tant que la fin de charge n’est pas apprise.
+  - type: entities
+    title: Qualité des données
+    entities:
+      - sensor.ix3_charge_measurement_age
+      - sensor.ix3_charge_learning_coverage
+      - sensor.ix3_charge_prediction_error

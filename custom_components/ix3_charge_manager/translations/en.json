@@ -1,0 +1,157 @@
+{
+  "title": "iX3 Charge Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "iX3 Charge Manager",
+        "description": "Select existing BMW and V2C entities. No credentials. Control starts OFF. Use BMW measurement timestamps, never HA last_updated. Verify pause switch polarity and keep the V2C electrical/load limits.",
+        "data": {
+          "soc_entity": "BMW measured battery level",
+          "soc_timestamp_entity": "BMW measurement timestamp sensor (optional)",
+          "soc_timestamp_attribute": "BMW measurement timestamp attribute",
+          "power_entity": "V2C delivered power (W or kW)",
+          "energy_entity": "V2C energy meter (Wh or kWh)",
+          "connected_entity": "V2C vehicle connected binary sensor",
+          "pause_entity": "V2C pause switch",
+          "pause_when_on": "Switch ON means charging PAUSED",
+          "dedicated_charger": "I confirm this charger is dedicated to this BMW",
+          "capacity_kwh": "Usable battery capacity (kWh)",
+          "efficiency": "Initial grid-to-battery efficiency",
+          "planning_power_kw": "Expected charging power (kW)",
+          "margin_minutes": "Departure margin (minutes)",
+          "max_estimation_minutes": "Maximum active-charge extrapolation (minutes)",
+          "telemetry_timeout_seconds": "Maximum V2C telemetry age (seconds)"
+        }
+      }
+    },
+    "error": {
+      "entity_missing": "Selected entity does not exist.",
+      "duplicate_entity": "Use a different entity for each input.",
+      "charger_in_use": "This charger is already managed."
+    },
+    "abort": {
+      "already_configured": "This charger is already managed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iX3 Charge Manager",
+        "description": "Select existing BMW and V2C entities. No credentials. Control starts OFF. Use BMW measurement timestamps, never HA last_updated. Verify pause switch polarity and keep the V2C electrical/load limits.",
+        "data": {
+          "soc_entity": "BMW measured battery level",
+          "soc_timestamp_entity": "BMW measurement timestamp sensor (optional)",
+          "soc_timestamp_attribute": "BMW measurement timestamp attribute",
+          "power_entity": "V2C delivered power (W or kW)",
+          "energy_entity": "V2C energy meter (Wh or kWh)",
+          "connected_entity": "V2C vehicle connected binary sensor",
+          "pause_entity": "V2C pause switch",
+          "pause_when_on": "Switch ON means charging PAUSED",
+          "dedicated_charger": "I confirm this charger is dedicated to this BMW",
+          "capacity_kwh": "Usable battery capacity (kWh)",
+          "efficiency": "Initial grid-to-battery efficiency",
+          "planning_power_kw": "Expected charging power (kW)",
+          "margin_minutes": "Departure margin (minutes)",
+          "max_estimation_minutes": "Maximum active-charge extrapolation (minutes)",
+          "telemetry_timeout_seconds": "Maximum V2C telemetry age (seconds)"
+        }
+      }
+    },
+    "error": {
+      "entity_missing": "Selected entity does not exist.",
+      "duplicate_entity": "Use a different entity for each input.",
+      "charger_in_use": "This charger is already managed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "observation": "Observation",
+          "disconnected": "Disconnected",
+          "charging": "Charging",
+          "charging_reserve": "Charging reserve",
+          "scheduled": "Scheduled",
+          "target_reached": "Target reached",
+          "manual_pause": "Manual pause",
+          "departure_missing": "Departure missing",
+          "departure_expired": "Departure expired",
+          "target_unreachable": "Target unreachable",
+          "waiting_measurement": "Waiting measurement",
+          "measurement_too_old": "Measurement too old",
+          "measurement_timestamp_missing": "Measurement timestamp missing",
+          "connection_unknown": "Connection unknown",
+          "telemetry_stale": "Telemetry stale",
+          "pause_unavailable": "Pause unavailable",
+          "invalid_meter": "Invalid meter",
+          "meter_reset": "Meter reset",
+          "meter_jump": "Meter jump",
+          "telemetry_gap": "Telemetry gap",
+          "command_failed": "Command failed"
+        }
+      },
+      "estimated_soc": {
+        "name": "Estimated battery level"
+      },
+      "remaining_minutes": {
+        "name": "Remaining active charge time"
+      },
+      "planned_start": {
+        "name": "Planned start"
+      },
+      "planned_end": {
+        "name": "Planned finish"
+      },
+      "learning_coverage": {
+        "name": "Learning coverage"
+      },
+      "measurement_age": {
+        "name": "BMW measurement age"
+      },
+      "prediction_error": {
+        "name": "Last prediction error"
+      },
+      "eta_70": {
+        "name": "Estimated 70% time"
+      },
+      "eta_80": {
+        "name": "Estimated 80% time"
+      },
+      "eta_90": {
+        "name": "Estimated 90% time"
+      },
+      "eta_100": {
+        "name": "Estimated 100% time"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Charge target"
+      },
+      "reserve": {
+        "name": "Immediate reserve"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Charge mode",
+        "state": {
+          "immediate": "Immediate",
+          "departure": "Ready at departure",
+          "paused": "Paused"
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "name": "Automatic control"
+      }
+    },
+    "datetime": {
+      "departure": {
+        "name": "Departure"
+      }
+    }
+  }
+}
